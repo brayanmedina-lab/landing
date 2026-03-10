@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brayan Medina | Backend Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg-color: #050505;
+            --main-color: #0f0;
+            --glow-color: rgba(0, 255, 0, 0.5);
+            --terminal-bg: rgba(0, 20, 0, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--main-color);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Efecto Matrix de Fondo */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Efecto de pantalla antigua (CRT) */
+        .crt::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        /* Ventana de Terminal */
+        .terminal {
+            background-color: var(--terminal-bg);
+            border: 1px solid var(--main-color);
+            border-radius: 5px;
+            box-shadow: 0 0 15px var(--glow-color);
+            padding: 20px;
+            position: relative;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--main-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .prompt {
+            color: #fff;
+            margin-right: 10px;
+        }
+
+        .command {
+            color: var(--main-color);
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+
+        .output {
+            margin-top: 15px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Efecto de escritura */
+        .typewriter-text {
+            border-right: 2px solid var(--main-color);
+            white-space: pre-wrap;
+            animation: blink-cursor 0.75s step-end infinite;
+        }
+
+        @keyframes blink-cursor {
+            from, to { border-color: transparent }
+            50% { border-color: var(--main-color); }
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .skill-item {
+            border: 1px dashed var(--main-color);
+            padding: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-item:hover {
+            background-color: var(--main-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 10px var(--main-color);
+            transform: scale(1.05);
+        }
+
+        a {
+            color: var(--main-color);
+            text-decoration: none;
+            border-bottom: 1px solid var(--main-color);
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            background-color: var(--main-color);
+            color: var(--bg-color);
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="crt">
+
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+        <div class="terminal">
+            <div class="terminal-header">
+                <span>root@backend-server:~#</span>
+                <span>SSH CONNECTION ESTABLISHED</span>
+            </div>
+
+            <div>
+                <span class="prompt">root@backend-server:~$</span><span class="command">whoami</span>
+                <div class="output">
+                    > Nombre: <strong>Brayan Medina</strong><br>
+                    > Rol: <strong>Desarrollador Web Backend</strong><br>
+                    > Status: <strong>Buscando nuevos retos para optimizar.</strong>
+                </div>
+            </div>
+
+            <div>
+                <span class="prompt">root@backend-server:~$</span><span class="command">cat sobre_mi.txt</span>
+                <div class="output" id="about-me-output">
+                    <span id="typewriter" class="typewriter-text"></span>
+                </div>
+            </div>
+
+            <div id="skills-section" class="hidden">
+                <span class="prompt">root@backend-server:~$</span><span class="command">./listar_tecnologias.sh</span>
+                <div class="output skills-grid">
+                    <div class="skill-item">Node.js</div>
+                    <div class="skill-item">Python / Django</div>
+                    <div class="skill-item">PostgreSQL</div>
+                    <div class="skill-item">MongoDB</div>
+                    <div class="skill-item">Docker</div>
+                    <div class="skill-item">AWS / Cloud</div>
+                    <div class="skill-item">RESTful APIs</div>
+                    <div class="skill-item">Git / CI/CD</div>
+                </div>
+            </div>
+
+            <div id="contact-section" class="hidden">
+                <span class="prompt">root@backend-server:~$</span><span class="command">ping contact</span>
+                <div class="output">
+                    > <a href="mailto:tuemail@ejemplo.com">[ Enviar Email ]</a><br>
+                    > <a href="https://github.com/tu_usuario" target="_blank">[ GitHub ]</a><br>
+                    > <a href="https://linkedin.com/in/tu_usuario" target="_blank">[ LinkedIn ]</a><br><br>
+                    <span style="color: yellow;">Sistema en espera de instrucciones...</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. EFECTO MATRIX (Lluvia de código en el fondo)
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // 2. EFECTO DE MÁQUINA DE ESCRIBIR (Typewriter)
+        const textToType = "> Soy un desarrollador backend apasionado por la escalabilidad, la seguridad y la eficiencia. \n> Construyo APIs robustas, diseño bases de datos resilientes y me encanta resolver problemas complejos bajo el capó.\n> La interfaz de usuario es bonita, pero el servidor es donde ocurre la verdadera magia.";
+        const speed = 30; // milisegundos por caracter
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                document.getElementById("typewriter").textContent += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                // Cuando termina de escribir, muestra las siguientes secciones
+                document.getElementById("typewriter").classList.remove('typewriter-text');
+                setTimeout(() => {
+                    document.getElementById("skills-section").classList.remove('hidden');
+                    setTimeout(() => {
+                        document.getElementById("contact-section").classList.remove('hidden');
+                    }, 500);
+                }, 500);
+            }
+        }
+
+        // Iniciar el efecto después de 1 segundo
+        setTimeout(typeWriter, 1000);
+
+    </script>
+</body>
+</html>
