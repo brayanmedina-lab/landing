@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brayan Medina | Backend Developer</title>
+    <title>Tu Nombre | Backend Developer</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
@@ -12,6 +12,7 @@
             --main-color: #0f0;
             --glow-color: rgba(0, 255, 0, 0.5);
             --terminal-bg: rgba(0, 20, 0, 0.85);
+            --accent-color: #ffb86c; /* Para resaltar nombres de archivos/carpetas */
         }
 
         * {
@@ -29,6 +30,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            padding: 20px 0;
         }
 
         /* Efecto Matrix de Fondo */
@@ -110,6 +112,7 @@
             50% { border-color: var(--main-color); }
         }
 
+        /* Skills */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -132,6 +135,36 @@
             transform: scale(1.05);
         }
 
+        /* Proyectos */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .project-item {
+            border-left: 2px solid var(--main-color);
+            padding-left: 15px;
+        }
+
+        .project-permissions {
+            color: #8be9fd; /* Cyan estilo terminal */
+            margin-right: 10px;
+        }
+
+        .project-name {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .project-desc {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Enlaces */
         a {
             color: var(--main-color);
             text-decoration: none;
@@ -163,7 +196,7 @@
             <div>
                 <span class="prompt">root@backend-server:~$</span><span class="command">whoami</span>
                 <div class="output">
-                    > Nombre: <strong>Brayan Medina</strong><br>
+                    > Nombre: <strong>[Tu Nombre]</strong><br>
                     > Rol: <strong>Desarrollador Web Backend</strong><br>
                     > Status: <strong>Buscando nuevos retos para optimizar.</strong>
                 </div>
@@ -190,13 +223,51 @@
                 </div>
             </div>
 
+            <div id="projects-section" class="hidden">
+                <span class="prompt">root@backend-server:~$</span><span class="command">ls -la ./proyectos</span>
+                <div class="output projects-list">
+                    <div class="project-item">
+                        <div>
+                            <span class="project-permissions">drwxr-xr-x</span> 
+                            <span class="project-name">api-auth-microservice/</span>
+                        </div>
+                        <div class="project-desc">
+                            > Microservicio de autenticación JWT usando Node.js y Redis. Alta concurrencia. <br>
+                            > <a href="#" target="_blank">[ Ver Repositorio ]</a>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div>
+                            <span class="project-permissions">-rw-r--r--</span> 
+                            <span class="project-name">data-scraper.py</span>
+                        </div>
+                        <div class="project-desc">
+                            > Script asíncrono en Python para extracción de datos masivos y carga en PostgreSQL. <br>
+                            > <a href="#" target="_blank">[ Ver Repositorio ]</a>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div>
+                            <span class="project-permissions">drwxr-xr-x</span> 
+                            <span class="project-name">ecommerce-db-model/</span>
+                        </div>
+                        <div class="project-desc">
+                            > Diseño e implementación de esquema relacional optimizado para un e-commerce. <br>
+                            > <a href="#" target="_blank">[ Ver Repositorio ]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div id="contact-section" class="hidden">
                 <span class="prompt">root@backend-server:~$</span><span class="command">ping contact</span>
                 <div class="output">
                     > <a href="mailto:tuemail@ejemplo.com">[ Enviar Email ]</a><br>
                     > <a href="https://github.com/tu_usuario" target="_blank">[ GitHub ]</a><br>
                     > <a href="https://linkedin.com/in/tu_usuario" target="_blank">[ LinkedIn ]</a><br><br>
-                    <span style="color: yellow;">Sistema en espera de instrucciones...</span>
+                    <span style="color: yellow; animation: blink-cursor 1s infinite;">Sistema en espera de instrucciones...</span>
                 </div>
             </div>
 
@@ -245,7 +316,7 @@
 
         // 2. EFECTO DE MÁQUINA DE ESCRIBIR (Typewriter)
         const textToType = "> Soy un desarrollador backend apasionado por la escalabilidad, la seguridad y la eficiencia. \n> Construyo APIs robustas, diseño bases de datos resilientes y me encanta resolver problemas complejos bajo el capó.\n> La interfaz de usuario es bonita, pero el servidor es donde ocurre la verdadera magia.";
-        const speed = 30; // milisegundos por caracter
+        const speed = 25; // milisegundos por caracter
         let i = 0;
 
         function typeWriter() {
@@ -254,14 +325,24 @@
                 i++;
                 setTimeout(typeWriter, speed);
             } else {
-                // Cuando termina de escribir, muestra las siguientes secciones
+                // Secuencia de aparición de las siguientes secciones
                 document.getElementById("typewriter").classList.remove('typewriter-text');
+                
                 setTimeout(() => {
                     document.getElementById("skills-section").classList.remove('hidden');
+                    
                     setTimeout(() => {
-                        document.getElementById("contact-section").classList.remove('hidden');
-                    }, 500);
-                }, 500);
+                        document.getElementById("projects-section").classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            document.getElementById("contact-section").classList.remove('hidden');
+                            // Scroll suave hacia abajo al finalizar de cargar todo
+                            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                        }, 600); // Retraso antes del contacto
+                        
+                    }, 600); // Retraso antes de los proyectos
+                    
+                }, 400); // Retraso antes de las skills
             }
         }
 
